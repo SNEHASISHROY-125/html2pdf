@@ -1,0 +1,6 @@
+.buildozer
+*jpg
+*png
+*html
+*pdf
+bin/
