@@ -1,6 +1,6 @@
 .buildozer
-*jpg
-*png
-*html
+*.jpg
+*.png
+*.html
 *.pdf
 bin/

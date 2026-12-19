@@ -58,14 +58,14 @@ public class HtmlPdfPrinter {
      *
      * Increase to 180 or 200 for sharper text.
      */
-    private static final int OUTPUT_DPI = 150;
+    private static final int OUTPUT_DPI = 180;
 
     // Final page JPEG quality.
-    private static final int PAGE_JPEG_QUALITY = 78;
+    private static final int PAGE_JPEG_QUALITY = 88;
 
     // HTML image optimization.
-    private static final int MAX_IMAGE_DIMENSION = 1800;
-    private static final int IMAGE_JPEG_QUALITY = 80;
+    private static final int MAX_IMAGE_DIMENSION = 2400;
+    private static final int IMAGE_JPEG_QUALITY = 88;
     private static final int MAX_IMAGE_BYTES = 50 * 1024 * 1024;
 
     private static final int MAX_WAIT_ATTEMPTS = 120;
