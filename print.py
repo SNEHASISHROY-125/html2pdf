@@ -37,7 +37,7 @@ class PdfCallback(PythonJavaClass):
         print("PDF GENERATED:", path)
         # cloud sync
         with open(path, 'rb') as html:
-            res = requests.post("http://192.168.1.3:5000/html2pdf", files={"file": html})
+            res = requests.post("http://192.168.1.4:5000/html2pdf", files={"file": html})
             print("file upload : ", res.status_code , res.json())
 
     @java_method("(Ljava/lang/String;)V")
