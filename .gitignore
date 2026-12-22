@@ -4,3 +4,7 @@
 *.html
 *.pdf
 bin/
+.trash
+dist
+*.egg-info
+tests

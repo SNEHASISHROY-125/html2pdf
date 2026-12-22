@@ -1,27 +1,27 @@
+
+
 from jnius import autoclass
 from jnius import PythonJavaClass, java_method
-import requests
+from events._events import (
+    on_html_convertion_sucess,
+    on_html_convertion_error
+)
 
 PythonActivity = autoclass(
     "org.kivy.android.PythonActivity"
 )
-
 activity = PythonActivity.mActivity
-
-files_dir = activity.getFilesDir().getAbsolutePath()
-
-report_dir = files_dir + "/app/" + "/reports"
-
-html_path = report_dir + "/html2pdf.html"
-pdf_path = report_dir + "/output.pdf"
-
 HtmlPdfPrinter = autoclass(
     "org.snehasys.pdf.HtmlPdfPrinter"
 )
 
-printer = HtmlPdfPrinter(activity)
+renderer = HtmlPdfPrinter(activity)
 
-
+# settings
+renderer.OUTPUT_DPI = 300
+renderer.PAGE_JPEG_QUALITY = 95
+renderer.MAX_IMAGE_DIMENSION = 3000;
+renderer.IMAGE_JPEG_QUALITY = 92;
 
 
 class PdfCallback(PythonJavaClass):
@@ -32,17 +32,19 @@ class PdfCallback(PythonJavaClass):
 
     __javacontext__ = "app"
 
+    def __init__(self):
+        on_html_convertion_error.bind(self)
+        on_html_convertion_sucess.bind(self)
+
     @java_method("(Ljava/lang/String;)V")
     def onSuccess(self, path):
         print("PDF GENERATED:", path)
-        # cloud sync
-        with open(path, 'rb') as html:
-            res = requests.post("http://192.168.1.4:5000/html2pdf", files={"file": html})
-            print("file upload : ", res.status_code , res.json())
+        on_html_convertion_sucess(path)
 
     @java_method("(Ljava/lang/String;)V")
     def onError(self, error):
         print("PDF ERROR:", error)
+        on_html_convertion_error(error)
 
 
 
@@ -52,10 +54,14 @@ pdf_callback = PdfCallback()
 def html2pdf(
     _html:str=None,
     _pdf:str=None,
-    _callback=None,
 ):
-    printer.convert(
-        html_path,
-        pdf_path,
+    '''
+    Convert specilised ```html``` to ```rasterised pdf```
+    - ```@on_html_convertion_error``` err event
+    - ```@on_html_convertion_sucess``` sucess event
+    '''
+    renderer.convert(
+        _html,
+        _pdf,
         pdf_callback
     )

@@ -1,0 +1,5 @@
+recursive-include html2pdf/libs *.java
+recursive-include html2pdf *.py
+include README.md
+include assets/html2pdf-banner.svg
+include LICENSE
